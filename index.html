@@ -1,0 +1,264 @@
+﻿<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Para mi amorcito</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --rosa: #e8a0b5;
+      --rosa-fuerte: #d46a8a;
+      --rosa-suave: #fde7ef;
+      --rosa-claro: #fff5f8;
+      --blanco: #ffffff;
+      --texto: #5a3e45;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'Lora', Georgia, 'Times New Roman', serif;
+      color: var(--texto);
+      background-color: #fffafc;
+      background-image:
+        radial-gradient(ellipse at top left, #ffe0ea 0%, transparent 50%),
+        radial-gradient(ellipse at bottom right, #ffd6e3 0%, transparent 50%),
+        radial-gradient(ellipse at center, #fff9fb 0%, #fff1f5 100%);
+      overflow-x: hidden;
+    }
+
+    .scene {
+      position: relative;
+      width: min(760px, 100%);
+      padding: 50px 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .card {
+      position: relative;
+      z-index: 2;
+      background: rgba(255, 255, 255, 0.96);
+      border: 2px solid #f3c6d5;
+      border-radius: 18px;
+      padding: 52px 56px 44px;
+      max-width: 620px;
+      width: 100%;
+      box-shadow:
+        0 10px 35px rgba(212, 106, 138, 0.15),
+        0 2px 8px rgba(212, 106, 138, 0.08);
+    }
+
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 14px;
+      left: 14px;
+      right: 14px;
+      bottom: 14px;
+      border: 1px solid #f7dbe5;
+      border-radius: 12px;
+      pointer-events: none;
+    }
+
+    .top-hearts {
+      text-align: center;
+      font-size: 20px;
+      color: #e7a9bf;
+      letter-spacing: 10px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: 56px;
+      font-weight: 400;
+      color: #d46a8a;
+      text-align: center;
+      margin-bottom: 28px;
+      line-height: 1.2;
+    }
+
+    .saludo {
+      font-size: 20px;
+      color: #c96a87;
+      margin-bottom: 18px;
+      font-style: italic;
+    }
+
+    .carta p {
+      font-size: 17px;
+      line-height: 1.9;
+      margin-bottom: 18px;
+      text-align: justify;
+    }
+
+    .carta p:last-of-type {
+      margin-bottom: 28px;
+    }
+
+    .firma {
+      margin-top: 30px;
+      text-align: right;
+      font-size: 18px;
+      color: #b85f7a;
+    }
+
+    .firma .nombre {
+      display: block;
+      font-family: 'Great Vibes', 'Brush Script MT', cursive;
+      font-size: 42px;
+      color: #d46a8a;
+      margin-top: 6px;
+    }
+
+    .pie-corazon {
+      text-align: center;
+      margin-top: 22px;
+      font-size: 22px;
+      color: #e8b3c6;
+      letter-spacing: 8px;
+    }
+
+    /* Stickers */
+    .stickers {
+      position: absolute;
+      inset: 0;
+      z-index: 3;
+      pointer-events: none;
+    }
+
+    .sticker {
+      position: absolute;
+      width: 95px;
+      height: 95px;
+      object-fit: cover;
+      border-radius: 14px;
+      border: 4px solid #ffffff;
+      background: #fff;
+      box-shadow: 0 6px 16px rgba(180, 90, 120, 0.25);
+      transform: rotate(var(--r, 0deg));
+      transition: transform 0.2s ease;
+    }
+
+    /* Posiciones alrededor de la carta */
+    .s1  { top: 0px;   left: 10px;  --r: -10deg; width: 96px;  height: 96px; }
+    .s2  { top: 20px;  right: 10px; --r: 8deg;   width: 92px;  height: 92px; }
+    .s3  { top: 22%;   left: -15px; --r: -6deg;  width: 88px;  height: 88px; }
+    .s4  { top: 26%;   right: -10px;--r: 10deg;  width: 88px;  height: 88px; }
+    .s5  { top: 48%;   left: -18px; --r: 6deg;   width: 86px;  height: 86px; }
+    .s6  { top: 50%;   right: -12px;--r: -9deg;  width: 86px;  height: 86px; }
+    .s7  { bottom: 70px; left: -5px; --r: 7deg;   width: 92px;  height: 92px; }
+    .s8  { bottom: 60px; right: 0px; --r: -8deg;  width: 94px;  height: 94px; }
+    .s9  { bottom: -10px; left: 8%;  --r: -5deg;  width: 88px;  height: 88px; }
+    .s10 { bottom: -10px; right: 8%; --r: 6deg;   width: 88px;  height: 88px; }
+    .s11 { top: -10px; left: 38%;  --r: -4deg;   width: 84px;  height: 84px; }
+    .s12 { bottom: -15px; left: 44%; --r: 3deg;   width: 84px;  height: 84px; }
+    .s13 { top: 70%;   right: -18px;--r: 12deg;  width: 82px;  height: 82px; }
+
+    @media (max-width: 820px) {
+      .scene {
+        flex-direction: column;
+        padding: 10px 5px;
+        gap: 18px;
+      }
+      .stickers {
+        position: static;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 12px;
+        order: 1;
+        pointer-events: auto;
+        padding: 0 10px;
+      }
+      .sticker {
+        position: static;
+        width: 76px !important;
+        height: 76px !important;
+        transform: rotate(var(--r, 0deg));
+      }
+      .card {
+        order: 2;
+        padding: 38px 28px 34px;
+      }
+      h1 { font-size: 46px; }
+      .carta p { font-size: 16px; text-align: left; }
+    }
+
+    @media (max-width: 420px) {
+      .card { padding: 32px 22px 28px; }
+      h1 { font-size: 40px; }
+      .sticker { width: 68px !important; height: 68px !important; }
+      .firma .nombre { font-size: 36px; }
+    }
+
+    @media print {
+      body { background: white; padding: 0; }
+      .card { box-shadow: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="scene">
+    <div class="stickers" aria-hidden="true">
+      <img class="sticker s1" src="9ac007a264775ad11f046d37ae61b4a1.jpg" alt="">
+      <img class="sticker s2" src="a0d5a0f9de2aaa55407ed9b0e39e5adf.jpg" alt="">
+      <img class="sticker s3" src="b4ccea993f5bbcfdf56133d343bd3588.jpg" alt="">
+      <img class="sticker s4" src="descarga%20(1).png" alt="">
+      <img class="sticker s5" src="descarga%20(2).png" alt="">
+      <img class="sticker s6" src="descarga.png" alt="">
+      <img class="sticker s7" src="unnamed.png" alt="">
+      <img class="sticker s8" src="1483338fefe4d6f8d2d80b4a43c32a9a.jpg" alt="">
+      <img class="sticker s9" src="182c1c34fd055add29f2650877b49f9d.jpg" alt="">
+      <img class="sticker s10" src="1f1f30c0031b204750073834011f0614.jpg" alt="">
+      <img class="sticker s11" src="5810cb2b185d965e4aaeadf0e43dd21f.jpg" alt="">
+      <img class="sticker s12" src="bcab334447463cde832040c87e747463.jpg" alt="">
+      <img class="sticker s13" src="images.jpg" alt="">
+    </div>
+
+    <main class="card">
+      <div class="top-hearts">♡ ♡ ♡</div>
+      <h1>Para mi amorcito</h1>
+
+      <div class="carta">
+        <p class="saludo">Mi amorcito,</p>
+
+        <p>
+          Quiero que sepas cuánto te amo y lo feliz que me hace tenerte en mi vida.
+          Desde que llegaste, todo se siente más bonito, más tranquilo y lleno de sentido.
+          Eres una de las razones más hermosas por las que sonrío cada día.
+        </p>
+
+        <p>
+          Mi niña, me encanta tu forma de ser, tu sonrisa y esa manera tan tuya de hacer
+          que hasta los días simples se vuelvan especiales. Amor, a tu lado mi corazón se
+          siente en casa, y no hay lugar en el que prefiera estar.
+        </p>
+
+        <p>
+          Gracias por ser mi chiquita, mi paz y mi lugar seguro. Prometo cuidarte,
+          apoyarte y elegirte cada día, en los momentos buenos y también en los que
+          necesites un abrazo más fuerte.
+        </p>
+
+        <div class="firma">
+          Con todo mi amor,
+          <span class="nombre">Tu amorcito</span>
+        </div>
+      </div>
+
+      <div class="pie-corazon">♡</div>
+    </main>
+  </div>
+</body>
+</html>
